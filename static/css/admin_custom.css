@@ -1,0 +1,21 @@
+#header {
+    background: #1a1a1a;
+    color: #f5e1e6;
+}
+#branding h1, #branding h1 a:link, #branding h1 a:visited {
+    color: #f5e1e6;
+}
+.module caption {
+    background: #c0392b;
+    color: white;
+}
+div.breadcrumbs {
+    background: #2c3e50;
+}
+.button, input[type=submit], input[type=button], .submit-row input {
+    background: #c0392b;
+    border: none;
+}
+.button:hover, input[type=submit]:hover {
+    background: #e74c3c;
+}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Заказ оформлен!</h1>
+<p>Ваш заказ №{{ order.id }} на сумму {{ order.total_price }} ₽ принят.</p>
+<p><a href="{% url 'my_orders' %}">Мои заказы</a></p>
+{% endblock %}

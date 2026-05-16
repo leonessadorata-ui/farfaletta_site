@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <h1>Наше меню</h1>
+
+    <!-- Кнопка добавления блюда (только для директора) -->
+    <div class="add-dish-wrapper">
+        {% if user.role == 'director' %}
+            <a href="{% url 'add_dish' %}" class="add-dish-btn">➕ Добавить блюдо</a>
+        {% endif %}
+    </div>
+
+    <!-- Кнопки категорий -->
+    <div class="categories-buttons">
+        <a href="{% url 'menu' %}" class="menu-btn {% if not current_category %}active{% endif %}">Все блюда</a>
+        {% for cat in categories %}
+            <a href="{% url 'category' cat.slug %}" class="menu-btn {% if current_category and current_category.id == cat.id %}active{% endif %}">
+                {{ cat.name }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <!-- Кнопки тегов -->
+    {% if tags %}
+    <div class="tags-buttons">
+        <span class="tags-label">Теги:</span>
+        {% for tag in tags %}
+            <a href="{{ tag.get_absolute_url }}" class="tag-btn">{{ tag.name }}</a>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Блюда (если переменная dishes есть – значит, фильтрация по категории или тегу) -->
+    {% if dishes %}
+        <div class="menu-grid">
+            {% for dish in dishes %}
+                <div class="dish-card">
+                    {% if dish.image %}
+                        <img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-image">
+                    {% endif %}
+                    <h3><a href="{{ dish.get_absolute_url }}" class="dish-title-link">{{ dish.name }}</a></h3>
+                    <p class="description">{{ dish.description|truncatewords:15 }}</p>
+                    <p class="price">
+                        {% if dish.discount and dish.discount.percent > 0 %}
+                            <span class="old-price">{{ dish.price }} ₽</span>
+                            <span class="discount-price">{{ dish.discounted_price|floatformat:2 }} ₽</span>
+                            <span class="discount-badge">-{{ dish.discount.percent }}%</span>
+                        {% else %}
+                            {{ dish.price }} ₽
+                        {% endif %}
+                    </p>
+                </div>
+            {% empty %}
+                <p>В этой категории пока нет блюд.</p>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Если нет переменной dishes – показываем группировку по категориям (старый вариант) -->
+        {% for category in categories %}
+            <h2 class="category-title">{{ category.name }}</h2>
+            <div class="menu-grid">
+                {% for dish in category.dishes.all %}
+                    {% if dish.is_available %}
+                        <div class="dish-card">
+                            {% if dish.image %}
+                                <img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-image">
+                            {% endif %}
+                            <h3><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
+                            <p class="description">{{ dish.description|truncatewords:15 }}</p>
+                            <p class="price">
+                                {% if dish.discount and dish.discount.percent > 0 %}
+                                    <span class="old-price">{{ dish.price }} ₽</span>
+                                    <span class="discount-price">{{ dish.discounted_price|floatformat:2 }} ₽</span>
+                                    <span class="discount-badge">-{{ dish.discount.percent }}%</span>
+                                {% else %}
+                                    {{ dish.price }} ₽
+                                {% endif %}
+                            </p>
+                        </div>
+                    {% endif %}
+                {% empty %}
+                    <p>В этой категории пока нет блюд.</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .add-dish-wrapper {
+        text-align: left;
+        margin: 15px 0 10px;
+    }
+    .add-dish-btn {
+        display: inline-block;
+        background-color: #c0392b;
+        color: white;
+        padding: 8px 18px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 0.9rem;
+        transition: background 0.2s, transform 0.2s;
+    }
+    .add-dish-btn:hover {
+        background-color: #e74c3c;
+        transform: translateY(-2px);
+    }
+    /* Стили для скидочных цен и бейджа */
+    .old-price {
+        text-decoration: line-through;
+        color: gray;
+        margin-right: 8px;
+    }
+    .discount-price {
+        color: red;
+        font-weight: bold;
+        margin-right: 8px;
+    }
+    .discount-badge {
+        background-color: red;
+        color: white;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 12px;
+        margin-left: 5px;
+        display: inline-block;
+    }
+    /* Остальные стили (категории, теги, сетка) – у вас уже есть в основном CSS, здесь дублировать не нужно */
+</style>
+{% endblock %}

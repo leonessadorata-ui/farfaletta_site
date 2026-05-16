@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Файл успешно загружен</h2>
+<p><strong>Путь к файлу:</strong> {{ file_path }}</p>
+<a href="{% url 'upload_file' %}">Загрузить ещё</a> |
+<a href="{% url 'menu' %}">Вернуться в меню</a>
+{% endblock %}

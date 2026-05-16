@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="dish-detail">
+    <h1>{{ dish.name }}</h1>
+
+    {% if dish.tags.all %}
+        <div class="dish-tags">
+            <strong>Теги:</strong>
+            {% for tag in dish.tags.all %}
+                <a href="{{ tag.get_absolute_url }}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% if dish.image %}
+        <img src="{{ dish.image.url }}" alt="{{ dish.name }}" class="dish-detail-image">
+    {% endif %}
+
+    <div class="dish-description">
+        <p><strong>Описание:</strong></p>
+        {{ dish.description|linebreaks }}
+    </div>
+
+    <div class="dish-meta">
+        <p><strong>Цена:</strong>
+            {% if dish.discount and dish.discount.percent > 0 %}
+                <span class="old-price">{{ dish.price }} ₽</span>
+                <span class="discount-price">{{ dish.discounted_price|floatformat:2 }} ₽ (скидка {{ dish.discount.percent }}%)</span>
+            {% else %}
+                {{ dish.price }} ₽
+            {% endif %}
+        </p>
+        <p><strong>Категория:</strong> {{ dish.category.name }}</p>
+        <p><strong>Доступность:</strong>
+            {% if dish.is_available %}
+                <span style="color: green;">В наличии</span>
+            {% else %}
+                <span style="color: red;">Нет в наличии</span>
+            {% endif %}
+        </p>
+    </div>
+
+    {% if dish.nutrition %}
+        <div class="nutrition-info">
+            <h3>Пищевая ценность (на порцию)</h3>
+            <ul>
+                <li>Калории: {{ dish.nutrition.calories }} ккал</li>
+                <li>Белки: {{ dish.nutrition.proteins }} г</li>
+                <li>Жиры: {{ dish.nutrition.fats }} г</li>
+                <li>Углеводы: {{ dish.nutrition.carbs }} г</li>
+            </ul>
+        </div>
+    {% else %}
+        <p class="nutrition-empty">Пищевая ценность не указана.</p>
+    {% endif %}
+
+    <!-- Кнопки действий в зависимости от роли пользователя -->
+    <div class="action-buttons">
+        {% if user.is_authenticated %}
+            <!-- Для всех авторизованных: добавить в корзину -->
+            <form action="{% url 'cart_add' dish.id %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-cart">🍽️ Добавить в корзину</button>
+            </form>
+
+            <!-- Для администратора и директора: управление доступностью и скидками -->
+            {% if user.role == 'admin' or user.role == 'director' %}
+                <a href="{% url 'manage_dishes_status' %}" class="btn btn-admin">⚙️ Управление доступностью</a>
+                <a href="{% url 'manage_discounts' %}" class="btn btn-admin">🏷️ Управление скидками</a>
+            {% endif %}
+
+            <!-- Только для директора: редактировать и удалить блюдо -->
+            {% if user.role == 'director' %}
+                <a href="{% url 'edit_dish' dish.slug %}" class="btn btn-edit">✏️ Редактировать блюдо</a>
+                <a href="{% url 'delete_dish' dish.id %}" class="btn btn-delete" onclick="return confirm('Точно удалить блюдо?');">🗑️ Удалить блюдо</a>
+            {% endif %}
+        {% else %}
+            <!-- Неавторизованным предлагаем войти -->
+            <p class="login-message">
+                <a href="{% url 'users:login' %}">Войдите</a>, чтобы добавить блюдо в корзину.
+            </p>
+        {% endif %}
+    </div>
+
+    <a href="{% url 'menu' %}" class="back-link">← Назад к меню</a>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dish-detail {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    .dish-detail-image {
+        max-width: 100%;
+        border-radius: 8px;
+        margin: 20px 0;
+    }
+    .dish-tags {
+        margin: 10px 0;
+    }
+    .nutrition-info {
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        max-width: 400px;
+        color: #000000;
+    }
+    .nutrition-info ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+    .back-link {
+        display: inline-block;
+        margin-top: 20px;
+    }
+    .action-buttons {
+        margin: 25px 0;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .btn {
+        padding: 8px 16px;
+        border-radius: 4px;
+        text-decoration: none;
+        display: inline-block;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .btn-cart {
+        background-color: #ffc107;
+        color: #000;
+    }
+    .btn-admin {
+        background-color: #17a2b8;
+        color: #fff;
+    }
+    .btn-edit {
+        background-color: #28a745;
+        color: #fff;
+    }
+    .btn-delete {
+        background-color: #dc3545;
+        color: #fff;
+    }
+    .login-message {
+        background: #f8d7da;
+        padding: 10px;
+        border-radius: 4px;
+    }
+    .old-price {
+        text-decoration: line-through;
+        color: gray;
+        margin-right: 10px;
+    }
+    .discount-price {
+        color: red;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}

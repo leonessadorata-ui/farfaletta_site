@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Отзывы гостей — FARFALETTA{% endblock %}
+
+{% block content %}
+<h1>Ваши отзывы о нас</h1>
+<div class="reviews-list">
+    {% for review in reviews %}
+        <div class="review-card">
+            <p>{{ review.text|linebreaks|truncatewords_html:20 }}</p>
+            <p class="review-author">— {{ review.author_name }}</p>
+            <div class="rating">
+                {% for i in "12345"|make_list %}
+                    {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+                <span class="rating-text">({{ review.get_rating_display }})</span>
+            </div>
+            <small>{{ review.created_at|date:"d.m.Y" }}</small>
+        </div>
+    {% empty %}
+        <p>Пока нет отзывов. Добавьте первый через админку.</p>
+    {% endfor %}
+</div>
+{% endblock %}

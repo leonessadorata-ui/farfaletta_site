@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Оформление заказа</h1>
+<p>Сумма: {{ cart.total_price }} ₽</p>
+<form method="post">
+    {% csrf_token %}
+    <p><label>Адрес доставки:<br><textarea name="delivery_address" rows="3" cols="40" required></textarea></label></p>
+    <p><label>Комментарий:<br><textarea name="comment" rows="3" cols="40"></textarea></label></p>
+    <button type="submit">Подтвердить заказ</button>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FARFALETTA — О нас{% endblock %}
+
+{% block content %}
+<section class="about-text">
+    <h1>Ресторан FARFALETTA в Казани</h1>
+    <p>
+        Это пространство изысканного вкуса и художественного мастерства,
+        где каждый ингредиент подобран с высочайшим вниманием, а блюда
+        создаются шеф‑поварами с вдохновением и страстью. Мы предлагаем
+        не просто еду, а уникальный гастрономический опыт в атмосфере
+        утончённой элегантности и непревзойдённого сервиса, чтобы каждый
+        визит стал незабываемым праздником для чувств.
+    </p>
+</section>
+
+<section class="hero-about" id="top" style="background-image: url('{% static 'img/forsite.jpg' %}'); background-size: cover; background-position: center;">
+</section>
+{% endblock %}

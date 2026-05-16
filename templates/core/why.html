@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FARFALETTA — Почему именно мы{% endblock %}
+
+{% block content %}
+<div class="why">
+  <h1>Почему именно мы?</h1>
+
+  <div class="features-grid">
+    <article class="feature-card">
+      <img src="{% static 'img/podacha.jpg' %}" alt="Подача">
+      <h2>Подача</h2>
+    </article>
+
+    <article class="feature-card">
+      <img src="{% static 'img/vkus.jpg' %}" alt="Вкус">
+      <h2>Вкус</h2>
+    </article>
+
+    <article class="feature-card">
+      <img src="{% static 'img/interior.jpg' %}" alt="Интерьер">
+      <h2>Интерьер</h2>
+    </article>
+
+    <article class="feature-card">
+      <img src="{% static 'img/service.jpg' %}" alt="Сервис">
+      <h2>Сервис</h2>
+    </article>
+
+    <article class="feature-card">
+      <img src="{% static 'img/open-kitchen.jpg' %}" alt="Открытая кухня">
+      <h2>Открытая кухня</h2>
+    </article>
+
+    <article class="feature-card">
+      <img src="{% static 'img/fresh.jpg' %}" alt="Свежие продукты">
+      <h2>Свежие продукты</h2>
+    </article>
+  </div>
+</div>
+{% endblock %}

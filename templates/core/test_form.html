@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Тестовая страница для работы 43</h1>
+
+<h2>POST-запрос (с CSRF)</h2>
+<form action="{% url 'test_form' %}" method="post">
+    {% csrf_token %}
+    <p><input type="text" name="username" placeholder="Ваше имя"></p>
+    <p><button type="submit">Отправить POST</button></p>
+</form>
+
+<h2>GET-запрос (без CSRF, данные видны в URL)</h2>
+<form action="{% url 'test_form' %}" method="get">
+    <p><input type="text" name="search" placeholder="Поисковый запрос"></p>
+    <p><button type="submit">Отправить GET</button></p>
+</form>
+{% endblock %}

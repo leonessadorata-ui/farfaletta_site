@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Заказ №{{ order.id }}</h1>
+<p>Дата: {{ order.created_at|date:"d.m.Y H:i" }}</p>
+<p>Статус: {{ order.get_status_display }}</p>
+<p>Адрес доставки: {{ order.delivery_address|default:"не указан" }}</p>
+<p>Комментарий: {{ order.comment|default:"нет" }}</p>
+<h2>Состав заказа</h2>
+<table>
+    <tr><th>Блюдо</th><th>Кол-во</th><th>Цена за ед.</th><th>Сумма</th></tr>
+    {% for item in order.items.all %}
+    <tr>
+        <td>{{ item.dish.name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.price }} ₽</td>
+        <td>{{ item.quantity|floatformat:0|add:item.price }} ₽</td>
+    </tr>
+    {% endfor %}
+</table>
+<p><strong>Общая сумма: {{ order.total_amount }} ₽</strong></p>
+<a href="{% url 'my_orders' %}">← Назад к заказам</a>
+{% endblock %}

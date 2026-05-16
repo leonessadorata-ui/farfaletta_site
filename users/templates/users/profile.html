@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Мой профиль</h1>
+
+<div class="profile-info">
+    {% if user.photo %}
+        <img src="{{ user.photo.url }}" width="150" alt="Фото" class="profile-photo">
+    {% else %}
+        <p class="no-photo">Фото не загружено</p>
+    {% endif %}
+
+    <p><strong>Логин:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Имя:</strong> {{ user.first_name|default:"не указано" }}</p>
+    <p><strong>Фамилия:</strong> {{ user.last_name|default:"не указано" }}</p>
+    <p><strong>Дата рождения:</strong> {{ user.date_birth|date:"d.m.Y"|default:"не указана" }}</p>
+</div>
+
+<hr>
+<div class="profile-actions">
+    <a href="{% url 'users:profile_edit' %}" class="btn btn-edit">✏️ Редактировать профиль</a>
+    <a href="{% url 'my_orders' %}" class="btn btn-orders">📋 Мои заказы</a>
+    <a href="{% url 'users:password_change' %}" class="btn btn-password">🔑 Сменить пароль</a>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .profile-info {
+        max-width: 600px;
+        margin-bottom: 20px;
+    }
+    .profile-photo {
+        border-radius: 50%;
+        margin-bottom: 15px;
+    }
+    .profile-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .btn {
+        display: inline-block;
+        padding: 8px 16px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+    .btn-edit {
+        background-color: #28a745;
+    }
+    .btn-orders {
+        background-color: #17a2b8;
+    }
+    .btn-password {
+        background-color: #ffc107;
+        color: #333;
+    }
+</style>
+{% endblock %}

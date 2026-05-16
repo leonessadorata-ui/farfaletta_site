@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Управление доступностью блюд</h1>
+<form method="post">
+    {% csrf_token %}
+    <ul>
+    {% for dish in dishes %}
+        <li>
+            {{ dish.name }} – текущий статус: {% if dish.is_available %}Доступно{% else %}Нет в наличии{% endif %}
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="dish_id" value="{{ dish.id }}">
+                <input type="checkbox" name="is_available" {% if dish.is_available %}checked{% endif %}>
+                <button type="submit">Изменить</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+</form>
+{% endblock %}

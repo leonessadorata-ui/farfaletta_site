@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FARFALETTA — Ресторан в Казани{% endblock %}
+
+{% block content %}
+  <!-- Hero-секция с собственным header -->
+  <section class="hero" id="top">
+    <img class="hero-img" src="{% static 'img/forsite.jpg' %}" alt="FARFALETTA">
+    <div class="hero-overlay">
+      <header class="hero-header">
+        <nav class="main-nav">
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#why">Почему мы</a></li>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+          </ul>
+        </nav>
+      </header>
+      <section class="hero-logo">
+        <h1>FARFALETTA</h1>
+        <p>Изысканный ресторан в Казани</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- О нас + отзывы -->
+  <section class="about" id="about">
+    <section class="about-text">
+      <h2>О НАС</h2>
+      <h3>FARFALETTA - </h3>
+      <p>
+        Это пространство изысканного вкуса и художественного мастерства, где каждый ингредиент подобран с высочайшим вниманием, а блюда создаются шеф‑поварами с вдохновением и страстью. Мы предлагаем не просто еду, а уникальный гастрономический опыт в атмосфере утончённой элегантности и непревзойдённого сервиса, чтобы каждый визит стал незабываемым праздником для чувств.
+      </p>
+    </section>
+
+    <section class="about-reviews">
+      <h2>Ваши отзывы:</h2>
+      <div class="reviews-list">
+        <article class="review-card">
+          <p>“Посещаем ресторан всей семьёй уже не первый раз — всегда радует уютная атмосфера и приветливый персонал! Блюда вкуснейшие, а торты — отдельная любовь детей. С удовольствием возвращаемся сюда снова и снова.”</p>
+        </article>
+        <article class="review-card">
+          <p>“Очень понравилось разнообразное меню с авторскими блюдами от шеф‑повара. Всё, что пробовали, было свежим и эстетично оформлено. Отдельно хочу отметить скорость обслуживания и рекомендации официанта — всё на высшем уровне!”</p>
+        </article>
+        <article class="review-card">
+          <p>“Отмечали день рождения: интерьер стильный, музыка ненавязчивая, блюда роскошные! Вся компания осталась в восторге. После визита решили, что именно здесь проведём наш следующий праздник. Рекомендую ресторан всем!”</p>
+        </article>
+      </div>
+    </section>
+  </section>
+
+  <!-- Почему именно мы -->
+  <section class="why" id="why">
+    <h2>ПОЧЕМУ ИМЕННО МЫ?</h2>
+    <div class="features-grid">
+      <article class="feature-card">
+        <img src="{% static 'img/podacha.jpg' %}" alt="Подача">
+        <h3>Подача</h3>
+      </article>
+      <article class="feature-card">
+        <img src="{% static 'img/vkus.jpg' %}" alt="Вкус">
+        <h3>Вкус</h3>
+      </article>
+      <article class="feature-card">
+        <img src="{% static 'img/interior.jpg' %}" alt="Интерьер">
+        <h3>Интерьер</h3>
+      </article>
+      <article class="feature-card">
+        <img src="{% static 'img/service.jpg' %}" alt="Сервис">
+        <h3>Сервис</h3>
+      </article>
+      <article class="feature-card">
+        <img src="{% static 'img/open-kitchen.jpg' %}" alt="Открытая кухня">
+        <h3>Открытая кухня</h3>
+      </article>
+      <article class="feature-card">
+        <img src="{% static 'img/fresh.jpg' %}" alt="Свежие продукты">
+        <h3>Свежие продукты</h3>
+      </article>
+    </div>
+  </section>
+
+  <!-- Меню -->
+  <section class="menu-section" id="menu">
+    <h2>МЕНЮ</h2>
+    <div class="menu-buttons">
+      <a href="#" class="menu-btn">Карта бара</a>
+      <a href="{% url 'menu' %}" class="menu-btn">Блюда</a>
+    </div>
+  </section>
+
+  <!-- Контакты + карта -->
+  <section class="contacts" id="contacts">
+    <section class="contacts-info">
+      <h2>КОНТАКТЫ</h2>
+      <p>г. Казань, ул. Карла Маркса, 72</p>
+      <p>info@kzn.farfaletta.com</p>
+      <p>График работы:<br>ВС–ЧТ: 10:00–00:00<br>ПТ–СБ: 10:00–02:00</p>
+      <p>+7 (987) 123‑45‑67</p>
+      <p>Telegram: @farfaletta.kzn</p>
+      <p>ООО “Farfaletta” ИНН/КПП 1234567890/98765,<br>г. Казань, ул. Льва Толстого, дом 56</p>
+    </section>
+
+    <section class="contacts-icons">
+      <img src="{% static 'img/inst.png' %}" alt="Instagram">
+      <img src="{% static 'img/tg.png' %}" alt="Telegram">
+      <img src="{% static 'img/chat.png' %}" alt="Чат">
+    </section>
+
+    <!-- Карта -->
+    <div id="map" style="width: 100%; height: 400px; margin-top: 30px;"></div>
+  </section>
+
+  <!-- API Яндекс.Карт (ваш ключ уже вставлен) -->
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=3afd0543-60ea-44cc-a163-9305d1a11138&lang=ru_RU" type="text/javascript"></script>
+  <script type="text/javascript">
+    ymaps.ready(init);
+    function init(){
+      var myMap = new ymaps.Map("map", {
+        center: [55.794133, 49.140613],
+        zoom: 16,
+        controls: ["zoomControl"]
+      });
+      var myPlacemark = new ymaps.Placemark([55.794133, 49.140613], {
+        balloonContent: "FARFALETTA<br>ул. Карла Маркса, 72",
+        hintContent: "FARFALETTA"
+      });
+      myMap.geoObjects.add(myPlacemark);
+    }
+  </script>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Появление шапки после прокрутки hero
+  const header = document.querySelector('.site-header');
+  const hero = document.querySelector('.hero');
+
+  window.addEventListener('scroll', () => {
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    if (heroBottom <= 0) {
+      header.classList.add('visible');
+    } else {
+      header.classList.remove('visible');
+    }
+  });
+</script>
+{% endblock %}

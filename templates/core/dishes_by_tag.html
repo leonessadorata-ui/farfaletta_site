@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="tag-page">   <!-- <-- ДОБАВЬТЕ ЭТУ СТРОКУ -->
+    <h1>Блюда с тегом «{{ tag.name }}»</h1>
+    <div class="menu-grid">
+        {% for dish in dishes %}
+            <div class="dish-card">
+                <h3><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
+                <p class="description">{{ dish.description|truncatewords:15 }}</p>
+                <p class="price">{{ dish.price }} ₽</p>
+            </div>
+        {% empty %}
+            <p>Нет доступных блюд с этим тегом.</p>
+        {% endfor %}
+    </div>
+    <a href="{% url 'menu' %}">← Назад к меню</a>
+</div>                      <!-- <-- ЗАКРЫВАЮЩИЙ ТЕГ -->
+{% endblock %}

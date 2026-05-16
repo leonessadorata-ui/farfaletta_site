@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FARFALETTA — Контакты{% endblock %}
+
+<div>
+    <h3>Мы находимся здесь:</h3>
+    <div id="map" style="width: 100%; height: 400px; margin-bottom: 20px;"></div>
+</div>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=3afd0543-60ea-44cc-a163-9305d1a11138&lang=ru_RU" type="text/javascript"></script>
+<script type="text/javascript">
+    ymaps.ready(init);
+    function init(){
+        var myMap = new ymaps.Map("map", {
+            center: [55.794133, 49.140613],
+            zoom: 16,
+            controls: ["zoomControl"]
+        });
+        var myPlacemark = new ymaps.Placemark([55.794133, 49.140613], {
+            balloonContent: "FARFALETTA<br>Итальянская уютная кухня",
+            hintContent: "FARFALETTA"
+        });
+        myMap.geoObjects.add(myPlacemark);
+    }
+</script>
+{% block content %}
+<section class="contacts-info">
+  <h1>Контакты</h1>
+
+  <p>г. Казань, ул. Карла Маркса, 72</p>
+  <p>info@kzn.farfaletta.com</p>
+
+  <p>
+    График работы:<br>
+    ВС–ЧТ: 10:00–00:00<br>
+    ПТ–СБ: 10:00–02:00
+  </p>
+
+  <p>+7 (987) 123‑45‑67</p>
+  <p>Telegram: @farfaletta.kzn</p>
+
+  <p>
+    ООО “Farfaletta” ИНН/КПП 1234567890/98765,<br>
+    г. Казань, ул. Льва Толстого, дом 56
+  </p>
+</section>
+
+<section class="contacts-icons">
+  <img src="{% static 'img/instagram.svg' %}" alt="Instagram">
+  <img src="{% static 'img/telegram.svg' %}" alt="Telegram">
+  <img src="{% static 'img/chat.svg' %}" alt="Чат">
+</section>
+{% endblock %}

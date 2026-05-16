@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Управление скидками</h1>
+<form method="post">
+    {% csrf_token %}
+    <ul>
+    {% for dish in dishes %}
+        <li>
+            {{ dish.name }} – текущая скидка: {{ dish.discount.percent|default:"0" }}%
+            <form method="post" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="dish_id" value="{{ dish.id }}">
+                <input type="number" name="percent" value="0" min="0" max="100" step="1">
+                <button type="submit">Установить</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+</form>
+{% endblock %}

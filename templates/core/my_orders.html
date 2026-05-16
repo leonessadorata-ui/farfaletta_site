@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Мои заказы</h1>
+{% if orders %}
+    <table>
+        <tr><th>№</th><th>Дата</th><th>Сумма</th><th>Статус</th><th></th></tr>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+            <td>{{ order.total_amount }} ₽</td>
+            <td>{{ order.get_status_display }}</td>
+            <td><a href="{% url 'order_detail' order.id %}">Детали</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>У вас пока нет заказов.</p>
+{% endif %}
+{% endblock %}
